@@ -9,53 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TellYourStoryRouteImport } from './routes/tell-your-story'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
-import { Route as PaymentCanceledRouteImport } from './routes/payment-canceled'
-import { Route as MustardSeedRouteImport } from './routes/mustard-seed'
-import { Route as DonateRouteImport } from './routes/donate'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ThoughtcastsIndexRouteImport } from './routes/thoughtcasts.index'
-import { Route as PodcastIndexRouteImport } from './routes/podcast.index'
-import { Route as ThoughtcastsSlugRouteImport } from './routes/thoughtcasts.$slug'
-import { Route as PreviewTokenRouteImport } from './routes/preview.$token'
-import { Route as PodcastSlugRouteImport } from './routes/podcast.$slug'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BricksRouteImport } from './routes/bricks'
+import { Route as DonateRouteImport } from './routes/donate'
+import { Route as MustardSeedRouteImport } from './routes/mustard-seed'
+import { Route as PaymentCanceledRouteImport } from './routes/payment-canceled'
+import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TellYourStoryRouteImport } from './routes/tell-your-story'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
+import { Route as PodcastIndexRouteImport } from './routes/podcast.index'
+import { Route as PodcastSlugRouteImport } from './routes/podcast.$slug'
+import { Route as PreviewTokenRouteImport } from './routes/preview.$token'
+import { Route as ThoughtcastsIndexRouteImport } from './routes/thoughtcasts.index'
+import { Route as ThoughtcastsSlugRouteImport } from './routes/thoughtcasts.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated.admin.index'
-import { Route as AuthenticatedAdminGuestsIdRouteImport } from './routes/_authenticated.admin.guests.$id'
 import { Route as AuthenticatedAdminEpisodesIdRouteImport } from './routes/_authenticated.admin.episodes.$id'
+import { Route as AuthenticatedAdminGuestsIdRouteImport } from './routes/_authenticated.admin.guests.$id'
 
-const TellYourStoryRoute = TellYourStoryRouteImport.update({
-  id: '/tell-your-story',
-  path: '/tell-your-story',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
-  id: '/payment-success',
-  path: '/payment-success',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaymentCanceledRoute = PaymentCanceledRouteImport.update({
-  id: '/payment-canceled',
-  path: '/payment-canceled',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MustardSeedRoute = MustardSeedRouteImport.update({
-  id: '/mustard-seed',
-  path: '/mustard-seed',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonateRoute = DonateRouteImport.update({
-  id: '/donate',
-  path: '/donate',
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -63,38 +43,39 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
+const BricksRoute = BricksRouteImport.update({
+  id: '/bricks',
+  path: '/bricks',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ThoughtcastsIndexRoute = ThoughtcastsIndexRouteImport.update({
-  id: '/thoughtcasts/',
-  path: '/thoughtcasts/',
+const MustardSeedRoute = MustardSeedRouteImport.update({
+  id: '/mustard-seed',
+  path: '/mustard-seed',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PodcastIndexRoute = PodcastIndexRouteImport.update({
-  id: '/podcast/',
-  path: '/podcast/',
+const PaymentCanceledRoute = PaymentCanceledRouteImport.update({
+  id: '/payment-canceled',
+  path: '/payment-canceled',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ThoughtcastsSlugRoute = ThoughtcastsSlugRouteImport.update({
-  id: '/thoughtcasts/$slug',
-  path: '/thoughtcasts/$slug',
+const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
+  id: '/payment-success',
+  path: '/payment-success',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PreviewTokenRoute = PreviewTokenRouteImport.update({
-  id: '/preview/$token',
-  path: '/preview/$token',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PodcastSlugRoute = PodcastSlugRouteImport.update({
-  id: '/podcast/$slug',
-  path: '/podcast/$slug',
+const TellYourStoryRoute = TellYourStoryRouteImport.update({
+  id: '/tell-your-story',
+  path: '/tell-your-story',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -102,27 +83,53 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const PodcastIndexRoute = PodcastIndexRouteImport.update({
+  id: '/podcast/',
+  path: '/podcast/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PodcastSlugRoute = PodcastSlugRouteImport.update({
+  id: '/podcast/$slug',
+  path: '/podcast/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviewTokenRoute = PreviewTokenRouteImport.update({
+  id: '/preview/$token',
+  path: '/preview/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThoughtcastsIndexRoute = ThoughtcastsIndexRouteImport.update({
+  id: '/thoughtcasts/',
+  path: '/thoughtcasts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThoughtcastsSlugRoute = ThoughtcastsSlugRouteImport.update({
+  id: '/thoughtcasts/$slug',
+  path: '/thoughtcasts/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminGuestsIdRoute =
-  AuthenticatedAdminGuestsIdRouteImport.update({
-    id: '/guests/$id',
-    path: '/guests/$id',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
 const AuthenticatedAdminEpisodesIdRoute =
   AuthenticatedAdminEpisodesIdRouteImport.update({
     id: '/episodes/$id',
     path: '/episodes/$id',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminGuestsIdRoute =
+  AuthenticatedAdminGuestsIdRouteImport.update({
+    id: '/guests/$id',
+    path: '/guests/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bricks': typeof BricksRoute
   '/donate': typeof DonateRoute
   '/mustard-seed': typeof MustardSeedRoute
   '/payment-canceled': typeof PaymentCanceledRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bricks': typeof BricksRoute
   '/donate': typeof DonateRoute
   '/mustard-seed': typeof MustardSeedRoute
   '/payment-canceled': typeof PaymentCanceledRoute
@@ -162,6 +170,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth': typeof AuthRoute
+  '/bricks': typeof BricksRoute
   '/donate': typeof DonateRoute
   '/mustard-seed': typeof MustardSeedRoute
   '/payment-canceled': typeof PaymentCanceledRoute
@@ -183,6 +192,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/bricks'
     | '/donate'
     | '/mustard-seed'
     | '/payment-canceled'
@@ -202,6 +212,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/bricks'
     | '/donate'
     | '/mustard-seed'
     | '/payment-canceled'
@@ -221,6 +232,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/bricks'
     | '/donate'
     | '/mustard-seed'
     | '/payment-canceled'
@@ -242,6 +254,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BricksRoute: typeof BricksRoute
   DonateRoute: typeof DonateRoute
   MustardSeedRoute: typeof MustardSeedRoute
   PaymentCanceledRoute: typeof PaymentCanceledRoute
@@ -257,53 +270,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tell-your-story': {
-      id: '/tell-your-story'
-      path: '/tell-your-story'
-      fullPath: '/tell-your-story'
-      preLoaderRoute: typeof TellYourStoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payment-success': {
-      id: '/payment-success'
-      path: '/payment-success'
-      fullPath: '/payment-success'
-      preLoaderRoute: typeof PaymentSuccessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payment-canceled': {
-      id: '/payment-canceled'
-      path: '/payment-canceled'
-      fullPath: '/payment-canceled'
-      preLoaderRoute: typeof PaymentCanceledRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mustard-seed': {
-      id: '/mustard-seed'
-      path: '/mustard-seed'
-      fullPath: '/mustard-seed'
-      preLoaderRoute: typeof MustardSeedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donate': {
-      id: '/donate'
-      path: '/donate'
-      fullPath: '/donate'
-      preLoaderRoute: typeof DonateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -313,46 +284,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/thoughtcasts/': {
-      id: '/thoughtcasts/'
-      path: '/thoughtcasts'
-      fullPath: '/thoughtcasts/'
-      preLoaderRoute: typeof ThoughtcastsIndexRouteImport
+    '/bricks': {
+      id: '/bricks'
+      path: '/bricks'
+      fullPath: '/bricks'
+      preLoaderRoute: typeof BricksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/podcast/': {
-      id: '/podcast/'
-      path: '/podcast'
-      fullPath: '/podcast/'
-      preLoaderRoute: typeof PodcastIndexRouteImport
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/thoughtcasts/$slug': {
-      id: '/thoughtcasts/$slug'
-      path: '/thoughtcasts/$slug'
-      fullPath: '/thoughtcasts/$slug'
-      preLoaderRoute: typeof ThoughtcastsSlugRouteImport
+    '/mustard-seed': {
+      id: '/mustard-seed'
+      path: '/mustard-seed'
+      fullPath: '/mustard-seed'
+      preLoaderRoute: typeof MustardSeedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/preview/$token': {
-      id: '/preview/$token'
-      path: '/preview/$token'
-      fullPath: '/preview/$token'
-      preLoaderRoute: typeof PreviewTokenRouteImport
+    '/payment-canceled': {
+      id: '/payment-canceled'
+      path: '/payment-canceled'
+      fullPath: '/payment-canceled'
+      preLoaderRoute: typeof PaymentCanceledRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/podcast/$slug': {
-      id: '/podcast/$slug'
-      path: '/podcast/$slug'
-      fullPath: '/podcast/$slug'
-      preLoaderRoute: typeof PodcastSlugRouteImport
+    '/payment-success': {
+      id: '/payment-success'
+      path: '/payment-success'
+      fullPath: '/payment-success'
+      preLoaderRoute: typeof PaymentSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tell-your-story': {
+      id: '/tell-your-story'
+      path: '/tell-your-story'
+      fullPath: '/tell-your-story'
+      preLoaderRoute: typeof TellYourStoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -362,6 +347,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/podcast/': {
+      id: '/podcast/'
+      path: '/podcast'
+      fullPath: '/podcast/'
+      preLoaderRoute: typeof PodcastIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/podcast/$slug': {
+      id: '/podcast/$slug'
+      path: '/podcast/$slug'
+      fullPath: '/podcast/$slug'
+      preLoaderRoute: typeof PodcastSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preview/$token': {
+      id: '/preview/$token'
+      path: '/preview/$token'
+      fullPath: '/preview/$token'
+      preLoaderRoute: typeof PreviewTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thoughtcasts/': {
+      id: '/thoughtcasts/'
+      path: '/thoughtcasts'
+      fullPath: '/thoughtcasts/'
+      preLoaderRoute: typeof ThoughtcastsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thoughtcasts/$slug': {
+      id: '/thoughtcasts/$slug'
+      path: '/thoughtcasts/$slug'
+      fullPath: '/thoughtcasts/$slug'
+      preLoaderRoute: typeof ThoughtcastsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -369,18 +389,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/guests/$id': {
-      id: '/_authenticated/admin/guests/$id'
-      path: '/guests/$id'
-      fullPath: '/admin/guests/$id'
-      preLoaderRoute: typeof AuthenticatedAdminGuestsIdRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
     '/_authenticated/admin/episodes/$id': {
       id: '/_authenticated/admin/episodes/$id'
       path: '/episodes/$id'
       fullPath: '/admin/episodes/$id'
       preLoaderRoute: typeof AuthenticatedAdminEpisodesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/guests/$id': {
+      id: '/_authenticated/admin/guests/$id'
+      path: '/guests/$id'
+      fullPath: '/admin/guests/$id'
+      preLoaderRoute: typeof AuthenticatedAdminGuestsIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
   }
@@ -417,6 +437,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AuthRoute: AuthRoute,
+  BricksRoute: BricksRoute,
   DonateRoute: DonateRoute,
   MustardSeedRoute: MustardSeedRoute,
   PaymentCanceledRoute: PaymentCanceledRoute,
