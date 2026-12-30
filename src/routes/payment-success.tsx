@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
+import { useEffect } from "react";
+import { recordPaidDonation } from "@/lib/payments.functions";
 
 export const Route = createFileRoute("/payment-success")({
   head: () => ({
@@ -17,6 +20,15 @@ export const Route = createFileRoute("/payment-success")({
 });
 
 function PaymentSuccess() {
+  const recordPaid = useServerFn(recordPaidDonation);
+
+  useEffect(() => {
+    const sessionId = new URLSearchParams(window.location.search).get("session_id");
+    if (!sessionId) return;
+    // Record-keeping only: the donor's page never depends on it.
+    recordPaid({ data: { sessionId } }).catch(() => {});
+  }, [recordPaid]);
+
   return (
     <div className="min-h-screen bg-paper px-5 py-24 md:px-8">
       <div className="mx-auto max-w-2xl text-center">

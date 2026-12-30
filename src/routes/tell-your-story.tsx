@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { abs } from "@/lib/site";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { saveStory } from "@/lib/stories.functions";
 import stillMic from "@/assets/still-mic.jpg";
 import pewLight from "@/assets/pew-light.jpg";
 
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/tell-your-story")({
 });
 
 function TellYourStory() {
+  const saveToSheet = useServerFn(saveStory);
   const [mode, setMode] = useState<"self" | "nominate">("self");
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -197,6 +200,23 @@ function TellYourStory() {
                   return;
                 }
                 setSending(true);
+                const field = (key: string) => String(fd.get(key) || "").trim();
+                const saved = await saveToSheet({
+                  data: {
+                    mode,
+                    name,
+                    email,
+                    phone: field("phone"),
+                    business: field("business"),
+                    website: field("website"),
+                    nominee: field("nominee"),
+                    nomineeContact: field("nominee_contact"),
+                    story: field("story"),
+                  },
+                }).then(
+                  (result) => result.saved,
+                  () => false,
+                );
                 try {
                   const [first_name, ...rest] = name.split(" ");
                   const last_name = rest.join(" ") || "—";
@@ -219,9 +239,9 @@ function TellYourStory() {
                   if (!res.ok) throw new Error(await res.text());
                   setSubmitted(true);
                 } catch (err) {
-                  setError(
-                    err instanceof Error ? err.message : "Something went wrong.",
-                  );
+                  // Already in the owner's sheet, so the story was received.
+                  if (saved) setSubmitted(true);
+                  else setError(err instanceof Error ? err.message : "Something went wrong.");
                 } finally {
                   setSending(false);
                 }
