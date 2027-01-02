@@ -4,7 +4,7 @@ const wordmark = { url: "/brand/genesis-moment-wordmark.png" };
 export function SiteFooter() {
   return (
     <footer className="bg-ink-deep px-5 py-14 text-[oklch(0.72_0.02_65)] md:px-8 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <img
             src={wordmark.url}
@@ -37,6 +37,15 @@ export function SiteFooter() {
             <li><Link to="/donate" className="hover:text-ember">Support the work</Link></li>
           </ul>
         </div>
+        <div>
+          <div className="text-xs uppercase tracking-[0.16em] text-cream/60">The family</div>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><a href="https://meetemmy.com/" className="hover:text-ember">MeetEmmy</a></li>
+            <li><a href="https://themustardseed.co/" className="hover:text-ember">The Mustard Seed</a></li>
+            <li><a href="https://bricks.thegenesismoment.com/" className="hover:text-ember">The Founding Wall</a></li>
+            <li><a href="https://jasondutchbrown.com/" className="hover:text-ember">Jason &ldquo;Dutch&rdquo; Brown</a></li>
+          </ul>
+        </div>
       </div>
       <div className="mx-auto mt-14 max-w-6xl">
         <hr className="rule-ember" />
@@ -49,7 +58,7 @@ export function SiteFooter() {
             >
               Jason &ldquo;Dutch&rdquo; Brown
             </a>
-            .
+            , who hosts the podcast.
           </p>
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-cream/45">
             <a

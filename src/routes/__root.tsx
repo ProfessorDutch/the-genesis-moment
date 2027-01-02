@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
+import { CREATOR_ID, CREATOR_NAME, CREATOR_URL, SITE_URL } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -77,6 +78,26 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "The Genesis Moment",
+          url: `${SITE_URL}/`,
+          logo: `${SITE_URL}/brand/genesis-moment-wordmark.png`,
+          founder: {
+            "@type": "Person",
+            "@id": CREATOR_ID,
+            name: CREATOR_NAME,
+            url: CREATOR_URL,
+          },
+          sameAs: [],
+        }),
+      },
+    ],
     links: [
       {
         rel: "stylesheet",
